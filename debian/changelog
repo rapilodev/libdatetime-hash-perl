@@ -1,3 +1,13 @@
+libdatetime-hash-perl (1.1.0) noble; urgency=medium
+
+  * Fix stack buffer overflows and out-of-bounds read of long prefixes.
+  * Fix crash with ithreads.
+  * Strict parsing, time zone validation, UTF-8 output.
+  * Faster parsing, no ICU objects opened per call.
+  * Remove format_legacy.
+
+ -- Milan Chrobok <mc@radiopiloten.de>  Tue, 22 Dec 2026 12:00:00 +0100
+
 libdatetime-hash-perl (0.0.4.1~jammy) jammy; urgency=low
 
   * Universal input
@@ -14,10 +24,12 @@ libdatetime-hash-perl (0.0.3~jammy) jammy; urgency=low
 
   * Initial release.
 
- -- Milan Chrobok <mc@radiopiloten.de>  Wed, 20 Dec 2025 13:00:00 +0100
+ -- Milan Chrobok <mc@radiopiloten.de>  Sat, 20 Dec 2025 13:00:00 +0100
 
 libdatetime-hash-perl (0.0.3~noble) noble; urgency=low
 
   * Initial release.
 
- -- Milan Chrobok <mc@radiopiloten.de>  Wed, 20 Dec 2025 13:00:00 +0100
+ -- Milan Chrobok <mc@radiopiloten.de>  Sat, 20 Dec 2025 13:00:00 +0100
+
+

@@ -1,2 +1,1 @@
-debian/man/libdatetime-hash-perl.1 usr/share/man/man1/
-
+debian/man/libdatetime-hash-perl.3pm usr/share/man/man3/

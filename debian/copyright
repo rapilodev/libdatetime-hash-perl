@@ -1,6 +1,5 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: libdatetime-hash-perl
-Source: https://your-repository-url.com
 
 Files: *
 Copyright: 2025 Milan Chrobok <mc@radiopiloten.de>
@@ -26,3 +25,5 @@ License: GPL-3.0+
  .
  On Debian systems, the complete text of the GNU General Public
  License version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+

@@ -2,28 +2,38 @@ package Datetime::Hash;
 
 use strict;
 use warnings;
-require Exporter;
-require XSLoader;
 use feature 'state';
+use Exporter 'import';
+require XSLoader;
 
-our @ISA = qw(Exporter);
-our $VERSION = '1.0.0';
+our $VERSION = '1.1.0';
 
-# Functions available for export
-our @EXPORT_OK = qw(format_datetime format_legacy);
+our @EXPORT_OK   = qw(format_datetime format_datetime_cached);
 our %EXPORT_TAGS = ( all => \@EXPORT_OK );
 
 XSLoader::load('Datetime::Hash', $VERSION);
 
+use constant CACHE_LIMIT => 10_000;
+
 sub format_datetime_cached {
-    my ($dt, $tz, $locale) = @_;
-    state $cache = {};
-    state $queue = [];
-    my $key = join "\0", map { $_ // '' } ($dt, $tz, $locale);
-    return $cache->{$key} if exists $cache->{$key};
-    $cache->{$key} = format_datetime($dt, $tz, $locale);
-    delete $cache->{shift @$queue} if @$queue >= 10000;
-    push @$queue, $key;
-    return $cache->{$key};
+    my @args = @_[0 .. 3];
+    return undef unless defined $args[0];
+
+    state %cache;
+    state @queue;
+
+    # length-prefixed, so no argument value can collide with a separator
+    my $key = join '', map { defined $_ ? length($_) . ":$_" : '-' } @args;
+
+    unless (exists $cache{$key}) {
+        delete $cache{ shift @queue } if @queue >= CACHE_LIMIT;
+        $cache{$key} = format_datetime(@args);
+        push @queue, $key;
+    }
+
+    # a copy, so callers cannot modify the cached entry
+    my $hit = $cache{$key};
+    return $hit ? {%$hit} : undef;
 }
+
 1;

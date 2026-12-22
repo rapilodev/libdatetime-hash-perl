@@ -6,7 +6,7 @@ use Data::Dumper;
 $Data::Dumper::Sortkeys=1;
 
 my $res;
-for my $i (0..4000) {
+for my $i (0..7000) {
 	$res = format_datetime("2025-12-17 13:15:00", "Europe/Berlin", "de_DE", "");
 }
 
@@ -16,3 +16,5 @@ if ($res) {
 } else {
     print "Failed to parse or initialize ICU.\n";
 }
+
+
