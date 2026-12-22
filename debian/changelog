@@ -1,4 +1,4 @@
-libdatetime-hash-perl (0.0.4~jammy) noble; urgency=low
+libdatetime-hash-perl (0.0.4.1~jammy) jammy; urgency=low
 
   * Universal input
 
