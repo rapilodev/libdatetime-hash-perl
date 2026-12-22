@@ -1,15 +1,13 @@
-Source: libdatetime-hash-perl
+Source: libtime-tohash-perl
 Section: perl
 Priority: optional
 Maintainer: Milan Chrobok <mc@radiopiloten.de>
-Build-Depends: debhelper-compat (= 12), perl, libicu-dev
+Build-Depends: debhelper-compat (= 12), perl, libicu-dev, pkg-config
 Standards-Version: 4.5.0
 
-Package: libdatetime-hash-perl
+Package: libtime-tohash-perl
 Architecture: any
 Depends: ${perl:Depends}, ${shlibs:Depends}, ${misc:Depends}
-Description: Fast thread-safe datetime string to hash converter using ICU.
- This module provides an XS implementation to parse datetime strings 
- into localized hashes with zero Perl object overhead.
-
-
+Description: turn an epoch or date string into a hash of localized date parts
+ An XS module using ICU to parse dates and return localized date fields
+ without creating date objects.

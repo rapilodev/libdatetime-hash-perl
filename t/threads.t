@@ -9,7 +9,7 @@ BEGIN {
 }
 use threads;
 use Test::More;
-use Datetime::Hash qw(format_datetime);
+use Time::ToHash qw(format_datetime);
 
 format_datetime(0);
 

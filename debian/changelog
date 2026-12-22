@@ -1,3 +1,9 @@
+libtime-tohash-perl (1.100) noble; urgency=medium
+
+  * Rename to Time::ToHash (formerly libdatetime-hash-perl).
+
+ -- Milan Chrobok <mc@radiopiloten.de>  Tue, 22 Dec 2026 12:00:00 +0100
+
 libdatetime-hash-perl (1.1.0) noble; urgency=medium
 
   * Fix stack buffer overflows and out-of-bounds read of long prefixes.

@@ -2,7 +2,7 @@ use strict;
 use warnings;
 use utf8;
 use Test::More;
-use Datetime::Hash qw(format_datetime);
+use Time::ToHash qw(format_datetime);
 
 sub dt { my $r = format_datetime(@_); return $r ? $r->{datetime} : undef }
 

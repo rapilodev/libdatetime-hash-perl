@@ -1,5 +1,5 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: libdatetime-hash-perl
+Upstream-Name: libtime-tohash-perl
 
 Files: *
 Copyright: 2025 Milan Chrobok <mc@radiopiloten.de>
